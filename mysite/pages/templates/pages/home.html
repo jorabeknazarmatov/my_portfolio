@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}TM: MySite{% endblock title %}
+
+
+{% block filter %}
+    {% for key in category %}
+        <button class="btn btn-outline-secondary btn-sm filter-btn" data-filter="{{key.title}}">{{key.title}}</button>
+    {% endfor %}
+
+{% endblock filter %}
+
+
+{% block card %}
+    {% for key in portfolio %}
+        <div class="col portfolio-item" data-category="{{ key.category }}">
+            <div class="card h-100 shadow-sm">
+                <div class="ratio ratio-16x9 portfolio-thumb">
+                <img src="https://picsum.photos/640/360?random={{forloop.counter}}" alt="Скриншот проекта {{ forloop.counter }}" loading="lazy">
+                </div>
+                <div class="card-body d-flex flex-column">
+                <h6 class="card-title mb-1">{{ key.project_name }}</h6>
+                <div class="mb-2">
+                    <span class="badge text-bg-primary">{{ key.category }}</span>
+                    {% for stack in key.stacks.all %}
+                        <span class="badge text-bg-light">{{ stack.name }}</span>        
+                    {% endfor %}
+                </div>
+                <p class="card-text text-secondary line-clamp-3">
+                    {{key.description}}
+                </p>
+                <div class="mt-auto d-flex gap-2">
+                    <a href={{key.demo_link}} target="_blank" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-box-arrow-up-right me-1"></i>Демо
+                    </a>
+                    <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#project{{forloop.counter}}Modal">
+                    Подробнее
+                    </button>
+                </div>
+                </div>
+            </div>
+        </div>
+        <!-- Модалка для карточки -->
+        <div class="modal fade" id="project{{forloop.counter}}Modal" tabindex="-1" aria-labelledby="project1Label" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                <h5 id="project1Label" class="modal-title">{{ key.project_name }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                <img class="img-fluid rounded mb-3" src="https://picsum.photos/1200/630?random=11" alt="Полный скриншот" loading="lazy">
+                <ul class="mb-3">
+                    <li><strong>Стек:</strong> {{ key.stacks.all|join:", " }}</li>
+                    <li><strong>Роль:</strong> Верстка, оптимизация, деплой</li>
+                    <li><strong>Результат:</strong> Скорость загрузки &gt; 95/100, мобильная адаптация</li>
+                </ul>
+                <p class="mb-0">{{key.description}}</p>
+                </div>
+                <div class="modal-footer">
+                <a href={{key.demo_link}} target="_blank" class="btn btn-primary">
+                    Открыть демо
+                </a>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+            </div>
+        </div>
+    {% endfor %}
+{% endblock card %}
